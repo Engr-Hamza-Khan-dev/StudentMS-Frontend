@@ -23,7 +23,7 @@ const AcademicPerformanceEditor = ({ studentId, isEditable = false }) => {
 
   const loadAcademicPerformance = async () => {
     try {
-      const response = await axios.get(`http://localhost:8000/api/v1/user/academic/student/allrecords/${studentId}`);
+      const response = await axios.get(`${import.meta.env.VITE_SERVER}/api/v1/user/academic/student/allrecords/${studentId}`);
       setAcademicData(response.data.data?.data || response.data.data || []);
     } catch (error) {
       console.error('Error loading academic performance:', error);
@@ -118,7 +118,7 @@ const AcademicPerformanceEditor = ({ studentId, isEditable = false }) => {
       
       console.log('Sending payload:', payload);
       
-      await axios.post('http://localhost:8000/api/v1/user/academic/add', payload);
+      await axios.post(`${import.meta.env.VITE_SERVER}/api/v1/user/academic/add`, payload);
       
       await loadAcademicPerformance();
       setIsEditing(false);
