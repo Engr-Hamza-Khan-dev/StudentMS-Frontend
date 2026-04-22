@@ -21,6 +21,7 @@ const AddStudentPage = () => {
   
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [serverError, setServerError] = useState('');
 
   const degreeOptions = [
     { value: 'BS Software Engineering', label: 'BS Software Engineering' },
@@ -97,6 +98,7 @@ const AddStudentPage = () => {
     }
     
     setIsSubmitting(true);
+    setServerError('');
     
     try {
       const response = await axios.post(`${import.meta.env.VITE_SERVER}/api/v1/user/addstudent`, formData);
@@ -104,6 +106,8 @@ const AddStudentPage = () => {
       navigate('/students');
     } catch (error) {
       console.error('Error adding student:', error);
+      const message = error.response?.data?.message || 'Failed to add student. Please try again.';
+      setServerError(message);
     } finally {
       setTimeout(() => {
         setIsSubmitting(false);
@@ -211,6 +215,17 @@ const AddStudentPage = () => {
                 value={formData.address}
                 onChange={handleInputChange}
               />
+
+              {serverError && (
+                <div className="bg-red-50 border border-red-200 rounded-lg p-4">
+                  <div className="flex items-center">
+                    <svg className="w-5 h-5 text-red-600 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
+                    </svg>
+                    <span className="text-red-700 text-sm font-medium">{serverError}</span>
+                  </div>
+                </div>
+              )}
               
               <div className="flex justify-end space-x-4 pt-6 border-t border-gray-200">
                 <Button

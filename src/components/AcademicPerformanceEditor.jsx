@@ -230,7 +230,7 @@ const AcademicPerformanceEditor = ({ studentId, isEditable = false }) => {
       )}
 
       {/* Add/Edit Form */}
-      {isEditable && (
+      {isEditable && isEditing && (
         <Card>
           <CardHeader className="bg-gradient-to-r from-green-50 to-green-100">
             <div className="flex items-center justify-between">
