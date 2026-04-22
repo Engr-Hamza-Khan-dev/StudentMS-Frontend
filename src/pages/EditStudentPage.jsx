@@ -58,7 +58,7 @@ const EditStudentPage = () => {
       }
       
       try {
-        const serverUrl = import.meta.env.VITE_SERVER || 'http://localhost:8000';
+        const serverUrl = import.meta.env.VITE_SERVER;
         console.log('Using server URL:', serverUrl);
         const fullUrl = `${serverUrl}/api/v1/user/getstudent/${id}`;
         console.log('Full request URL:', fullUrl);
@@ -148,7 +148,7 @@ const EditStudentPage = () => {
     setIsSubmitting(true);
     
     try {
-      const serverUrl = import.meta.env.VITE_SERVER || 'http://localhost:8000';
+      const serverUrl = import.meta.env.VITE_SERVER ;
       await axios.put(`${serverUrl}/api/v1/user/updatestudent/${id}`, formData);
       setTimeout(() => {
         navigate(`/student/${id}`);
